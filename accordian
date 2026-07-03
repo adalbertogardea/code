@@ -1,0 +1,117 @@
+Accordian
+
+<style>
+:root {
+  /* Colors */
+  --bark: rgb(86, 81, 82);
+  --sunny: rgb(240, 221, 57);
+  --sunnytint: rgba(240, 221, 57, 0.3);
+  /* Typography */
+  --font-main: "Montserrat", sans-serif;
+}
+html {
+  box-sizing: border-box;
+}
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+body {
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+h1 {
+  font-weight: bold;
+  color: #f34c19;
+  text-transform: uppercase;
+}
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.wrapper {
+  width: 500px;
+  margin: 0 auto;
+}
+summary {
+  background-color: var(--sunny);
+  padding: 0.5rem;
+  /* must include or marker will not display none */
+  display: block;
+  border-style: solid;
+  border-color: var(--bark);
+  border-width: 2px 2px 2px 2px;
+}
+summary::marker {
+  display: none;
+}
+.details-body {
+  padding: 0.1rem 1rem 1rem;
+  background-color: var(--sunnytint);
+  border-style: solid;
+  border-color: var(--bark);
+  border-width: 0 2px 0 2px;
+}
+details span {
+  display: flex;
+  column-gap: 0.5rem;
+  align-items: center;
+}
+details span: hover {
+  cursor: pointer;
+}
+details span::before {
+  content: "➤ ";
+  transition: rotate 200ms ease-out;
+}
+details[open] span::before {
+  rotate: 90deg;
+}
+details:nth-of-type(4) .details-body {
+  border-bottom: 2px solid var(--bark);
+}
+details:nth-of-type(1) .details-body {
+  border-bottom: 0px solid var(--bark);
+}
+details:nth-of-type(2) .details-body {
+  border-bottom: 0px solid var(--bark);
+}
+details:nth-of-type(3) .details-body {
+  border-bottom: 0px solid var(--bark);
+}
+
+</style>
+
+<div class="wrapper">
+  <h1>Main Heading</h1>
+  <details open name="services">
+    <summary><span>Heading 1</span></summary>
+<div class="details-body">
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sollicitudin lectus et magna sagittis fermentum. Donec ac purus vitae tortor varius ornare in id dolor. Praesent turpis lacus, laoreet non erat id, venenatis placerat magna. Mauris facilisis sapien eu nibh commodo imperdiet. Curabitur at nunc iaculis, tempus massa ac, vehicula lorem. Vestibulum ut dignissim elit. Ut porta, felis in porttitor accumsan, velit urna sodales lorem, ut facilisis arcu urna vel mauris. Quisque id cursus ipsum. Mauris elementum porttitor turpis, sit amet euismod enim. Aliquam mollis orci magna, a elementum mi pellentesque a.</p>
+      </div>
+  </details>
+  <details name="services">
+    <summary><span>Heading 2</span></summary>
+    <div class="details-body">
+    <p>Aenean sodales orci sed mauris blandit, sed bibendum lectus facilisis. Sed lacus ante, vulputate ut suscipit ut, volutpat vel augue. Vestibulum ipsum dolor, tristique a sapien sit amet, porta lobortis tellus. Fusce id vulputate ante. Curabitur non posuere tortor. Nam quis placerat arcu, nec egestas lectus. Etiam porttitor quis mi efficitur volutpat. Proin feugiat nunc vel lacus posuere pellentesque. Ut hendrerit mauris lorem, lobortis bibendum arcu imperdiet non. Praesent tellus magna, ultrices eu vulputate id, consequat sed libero.</p>
+    </div>
+  </details>
+  <details name="services">
+    <summary><span>Heading 3</span></summary>
+    <div class="details-body">
+    <p>Aenean sodales orci sed mauris blandit, sed bibendum lectus facilisis. Sed lacus ante, vulputate ut suscipit ut, volutpat vel augue. Vestibulum ipsum dolor, tristique a sapien sit amet, porta lobortis tellus. Fusce id vulputate ante. Curabitur non posuere tortor. Nam quis placerat arcu, nec egestas lectus. Etiam porttitor quis mi efficitur volutpat. Proin feugiat nunc vel lacus posuere pellentesque. Ut hendrerit mauris lorem, lobortis bibendum arcu imperdiet non. Praesent tellus magna, ultrices eu vulputate id, consequat sed libero.</p>
+    </div>
+  </details>
+  <details name="services">
+    <summary><span>Heading 4</span></summary>
+    <div class="details-body">
+    <p>Aenean sodales orci sed mauris blandit, sed bibendum lectus facilisis. Sed lacus ante, vulputate ut suscipit ut, volutpat vel augue. Vestibulum ipsum dolor, tristique a sapien sit amet, porta lobortis tellus. Fusce id vulputate ante. Curabitur non posuere tortor. Nam quis placerat arcu, nec egestas lectus. Etiam porttitor quis mi efficitur volutpat. Proin feugiat nunc vel lacus posuere pellentesque. Ut hendrerit mauris lorem, lobortis bibendum arcu imperdiet non. Praesent tellus magna, ultrices eu vulputate id, consequat sed libero.</p>
+    </div>
+  </details>
+</div>
